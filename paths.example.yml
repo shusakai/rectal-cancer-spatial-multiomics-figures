@@ -1,0 +1,100 @@
+# Path configuration - the single place that names every input file.
+#
+# Copy this file to `paths.yml` (git-ignored) or point the environment variable RCSM_PATHS to
+# your copy, then edit the directories of the first block.  Every other entry is a file name
+# below one of these directories and normally needs no change.  Format: flat `key: value`
+# lines; ${name} refers to another key or to an environment variable; relative paths are
+# relative to the repository root.  `python config.py` prints the resolved table.
+# How each file is obtained: README.md, section "Data".
+
+# ------------------------------------------------------------------ directories
+data_dir: data                         # processed Xenium objects and derived tables
+out_dir: results                       # everything written by the scripts
+
+# ------------------------------------------------------------------ Xenium, processed AnnData objects
+xenium_full_h5ad: ${data_dir}/integrate_adata_filtered.h5ad                   # all QC-passed cells, major cell types
+xenium_tumor_h5ad: ${data_dir}/integrate_adata_filtered_tumor.h5ad            # tumor cells
+xenium_tumor_normal_h5ad: ${data_dir}/integrate_adata_filtered_tumor_normal.h5ad   # tumor + normal epithelial cells
+xenium_caf_h5ad: ${data_dir}/integrate_adata_filtered_caf.h5ad                # stromal cells with Leiden subclusters
+xenium_tcell_h5ad: ${data_dir}/integrate_adata_filtered_tcell.h5ad            # T cells with Leiden subclusters
+xenium_myeloid_h5ad: ${data_dir}/integrate_adata_filtered_mye.h5ad            # myeloid cells with Leiden subclusters
+xenium_annotated_h5ad: ${data_dir}/bicrc_integrated_annotated_.h5ad           # tumor + stromal + T + myeloid cells, final subcluster names
+xenium_annotated_v1_h5ad: ${data_dir}/bicrc_integrated_annotated.h5ad         # same cells, earlier subcluster names (Fig. 7 notebook)
+skny_tumor_grid_h5ad: ${data_dir}/BICRC_SKNY_tumor_{sample}.h5ad              # 10-um grids with distance from the tumor contour, one file per sample
+caf_tumor_integrate_h5ad: ${data_dir}/caf_tumor_integrate.h5ad                # NR resection samples: NR CAF, pCR CAF, tumor cells adjacent / not adjacent to NR CAFs, fibroblast squares
+
+# ------------------------------------------------------------------ sample- and patient-level tables
+cell_area_txt: ${data_dir}/cell_area.txt                                      # total segmented cell area per sample (Xenium run metrics)
+cell_count_txt: ${data_dir}/cell_count.txt                                    # cells detected per sample (Xenium run metrics)
+clinical_metadata_txt: ${data_dir}/bicrc_metadata.txt                         # clinical table (controlled access; never distributed here)
+exome_txt: ${data_dir}/exome.txt                                              # per-patient genomic annotations, tab-separated (columns read: ID, RAS, PIK3CA, "MMR (IHC)"); controlled access, never distributed here
+tumor_bed_pt22_csv: ${data_dir}/tumor_bed_pt22.csv                            # cell IDs inside the annotated tumor bed (Xenium Explorer export)
+tumor_bed_pt24_csv: ${data_dir}/tumor_bed_pt24.csv
+
+# ------------------------------------------------------------------ public resources (download instructions in README.md)
+hallmark_gmt: ${data_dir}/MSigDB_Hallmark_2020.gmt                            # Enrichr library MSigDB_Hallmark_2020
+trrust_tsv: ${data_dir}/trrust_rawdata.human.tsv                              # TRRUST v2 human TF-target table
+tcga_colon_postn_txt: ${data_dir}/crc_postn.txt                               # Human Protein Atlas / TCGA: POSTN TPM and survival, colon
+tcga_rectum_postn_txt: ${data_dir}/rect_postn.txt                             # Human Protein Atlas / TCGA: POSTN TPM and survival, rectum
+
+# ------------------------------------------------------------------ in-vitro co-culture RNA-seq (Fig. 7f)
+invitro_dir: ${data_dir}/invitro_rnaseq                                       # directory of the two matrices below
+invitro_counts_tsv: ${invitro_dir}/gene_counts_featureCounts.tsv              # featureCounts gene counts, 36 samples
+invitro_tpm_tsv: ${invitro_dir}/gene_tpm_featureCounts.tsv                    # TPM of the same counts
+invitro_hallmark_gmt: ${invitro_dir}/h.all.v2025.1.Hs.symbols.gmt             # MSigDB Hallmark gene sets v2025.1 (public download)
+
+# ------------------------------------------------------------------ tables written by the original notebooks
+# (results of steps that the panel scripts do not repeat: web-service queries, the stLearn
+#  permutation tests, the trajectory fit of the published session; or tables used only to compare
+#  a recomputation with the original)
+neighbor_average_txt: ${data_dir}/neghbor_ave.txt                             # Fig. 4c matrix saved by the notebook (comparison only)
+nr_caf_vs_fibroblast_deg_tsv: ${data_dir}/NR_CAF_vs_Fibro.tsv                 # Fig. 5e DEG table saved by the notebook (comparison only)
+reactome_nr_caf_vs_fibroblast_tsv: ${data_dir}/reactome_NR_CAF_vs_Fibroblast.tsv   # Fig. 5g: Enrichr results (Reactome_Pathways_2024) of the four gene lists
+reactome_fibroblast_tsv: ${data_dir}/reactome_Fibroblast.tsv
+reactome_nr_caf_vs_pcr_caf_tsv: ${data_dir}/reactome_NR_CAF_vs_pCR_CAF.tsv
+reactome_pcr_caf_tsv: ${data_dir}/reactome_pCR_CAF.tsv
+hallmark_enrichr_per_patient_tsv: ${data_dir}/individual_pathway_neighbor.tsv   # Fig. 7d: Enrichr results (MSigDB_Hallmark_2020, KEGG_2021_Human) per NR patient
+lr_significant_spots_txt: ${data_dir}/all_lr_each_patients.txt                # Fig. 7e: stLearn ligand-receptor result, significant spots per pair and patient
+lr_pvalue_txt: ${data_dir}/all_lr_each_p_patients.txt                         # Fig. 7e: stLearn ligand-receptor result, P values per pair and patient
+fate_probability_tsv: ${data_dir}/fate_prob.tsv                               # Fig. 6c, 6d: fate probabilities of the published STORIES / CellRank session
+stories_potential_csv: ${data_dir}/umap_potential_sd_cr.csv                   # Fig. 6a: potential and Isomap coordinates of the published session (comparison only)
+
+# ------------------------------------------------------------------ published values (tests/validate_main_figures.py)
+source_data_xlsx: ${data_dir}/Source_Data_main_figures.xlsx                   # Source Data file of the main figures, published with the paper (Supplementary Data 4)
+
+# ------------------------------------------------------------------ analyses added during revision (revision/)
+# -- Visium HD (16-um bins)
+visium_dir: ${data_dir}/visiumhd                                              # Visium HD data of the 52 sections (controlled access)
+visiumhd_integrated_h5ad: ${visium_dir}/visiumhd_integrated_epi_spatnic.h5ad  # integrated 16-um bin object; obs: Sample, strict_group, is_epithelial, spatnic_pred, array_row / array_col
+visiumhd_spaceranger_dir: ${visium_dir}                                       # root of the Space Ranger outputs
+visiumhd_spaceranger_pt4_resection_dir: ${visiumhd_spaceranger_dir}/Pt-4_Resection     # Space Ranger output directory of one section (holds binned_outputs/square_016um/spatial and spatial/); r1_01d_he_overlay.py
+visiumhd_spaceranger_pt24_resection_dir: ${visiumhd_spaceranger_dir}/Pt-24_Resection
+
+# -- Xenium output bundles (instrument output: morphology images, cell boundaries)
+xenium_runs_dir: ${data_dir}/xenium_runs                                      # Xenium Onboard Analysis output, one directory output-XETG*__<slide>__<section>__* per section
+xenium_runs_nr_dir: ${xenium_runs_dir}/NR                                     # bundles of the two slides of the NR patients (Pt-1 to Pt-8)
+xenium_runs_mpr_dir: ${xenium_runs_dir}/MPR                                   # bundles of the two slides of the MPR patients (Pt-9 to Pt-16)
+
+# -- PhenoCycler whole-slide images (one per Xenium slide; serial section of the same slide)
+phenocycler_dir: ${data_dir}/phenocycler                                      # PhenoCycler-Fusion exports (controlled access)
+xenium_slide1_serial: SLIDE1                                                  # serial number of the Xenium slide with Pt-1 to Pt-4, as in the names of its output bundles (output-XETG*__<serial>__<section>__*); an identifier, not a path
+xenium_slide2_serial: SLIDE2                                                  # Pt-5 to Pt-8
+xenium_slide3_serial: SLIDE3                                                  # Pt-9 to Pt-12
+xenium_slide4_serial: SLIDE4                                                  # Pt-13 to Pt-16
+phenocycler_qptiff_slide1: ${phenocycler_dir}/${xenium_slide1_serial}_Scan1.er.qptiff   # 15-plex qptiff of the serial section of slide 1
+phenocycler_qptiff_slide2: ${phenocycler_dir}/${xenium_slide2_serial}_Scan1.er.qptiff
+phenocycler_qptiff_slide3: ${phenocycler_dir}/${xenium_slide3_serial}_Scan1.er.qptiff
+phenocycler_qptiff_slide4: ${phenocycler_dir}/${xenium_slide4_serial}_Scan1.er.qptiff
+registration_dir: ${out_dir}/revision/phenocycler_registration                # intermediate files of the PhenoCycler-Xenium registration; written by r3_06a/b/c/h/i, read by r3_06d/e/f/j
+
+# -- public bulk cohorts of rectal cancer treated with neoadjuvant chemoradiotherapy (download instructions in revision/README.md)
+public_larc_dir: ${data_dir}/public_larc_crt                                  # GEO downloads: <GSE>_series_matrix.txt.gz; platforms/ (<GPL>.annot.gz, <GPL>_family.soft.gz or <GPL>_self.txt); raw/ (GSE190826 featureCounts tables in raw/gse190826/, GSE190826_gsm.txt); geo_sweep/ (cache of r3_10a)
+public_larc_parsed_dir: ${public_larc_dir}/parsed                             # gene-level expression and phenotype tables; written by r3_09b / r3_10b, read by r3_09c-g and r3_10c-d
+tcga_dir: ${data_dir}/tcga                                                    # UCSC Xena (GDC hub) downloads
+xena_probemap_tsv: ${tcga_dir}/probemap.tsv                                   # Xena GENCODE v36 gene annotation (id, gene, chromStart, chromEnd); gene lengths for the TPM of GSE190826 (r3_10b)
+
+# -- public colorectal cancer single-cell references
+public_crc_scrna_dir: ${data_dir}/public_crc_scrna                            # GEO downloads GSE178341, GSE132465, GSE144735 (file names in r2_02_build_references.py); the reference objects ref_pelka2021.h5ad / ref_lee2020.h5ad are written here
+
+# ------------------------------------------------------------------ intermediate tables written by the scripts themselves
+fig5a_grid_obs_tsv: ${out_dir}/fig5/grid/grid_obs_{patient}.tsv.gz            # 10-um grid squares per patient (fig5a_grid_density.py)

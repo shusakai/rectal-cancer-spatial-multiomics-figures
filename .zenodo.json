@@ -1,0 +1,14 @@
+{
+  "title": "rectal-cancer-spatial-multiomics: analysis code for \"Single-cell spatial multiomics identifies POSTN+ CAFs mediating chemoradiotherapy resistance in rectal cancer\"",
+  "description": "<p>Analysis code for the article <em>Single-cell spatial multiomics identifies POSTN+ CAFs mediating chemoradiotherapy resistance in rectal cancer</em>: scripts that recompute and redraw the quantitative panels of the main and supplementary figures from the processed Xenium data (<code>reproduce/</code>), the analyses added during revision (<code>revision/</code>), executed figure notebooks (<code>figure_notebooks/</code>), a path configuration, the exported software environments (<code>envs/</code>) and a comparison of the recomputed values with the published source data (<code>VALIDATION.md</code>).</p><p>The repository contains code only. Raw Xenium and Visium HD data are available under controlled access from the Japanese Genotype-phenotype Archive (study JGAS000945, dataset JGAD001089; NBDC Human Database hum0461); see <code>README.md</code> for all inputs.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {"name": "Sakai, Shunsuke A"}
+  ],
+  "keywords": ["spatial transcriptomics", "Xenium", "rectal cancer", "chemoradiotherapy", "cancer-associated fibroblasts"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/shusakai/rectal-cancer-spatial-multiomics-figures", "relation": "isSupplementTo", "scheme": "url", "resource_type": "software"}
+  ]
+}
