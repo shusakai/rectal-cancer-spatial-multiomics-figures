@@ -1,5 +1,7 @@
 # Rectal Cancer Spatial Multiomics
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25030001.svg)](https://doi.org/10.5281/zenodo.25030001)
+
 Code repository for: *Single-cell spatial multiomics identifies POSTN+ CAFs mediating chemoradiotherapy resistance in rectal cancer*
 
 ![Graphical Abstract](images/ST25c108b_v3.png)
@@ -222,7 +224,7 @@ Order: `skny_tumor_grids.py` before `fig4c_neighborhood_heatmap.py` and `supp/sf
 
 ## License and citation
 
-MIT License (see `LICENSE`). Citation metadata: `CITATION.cff`; the archived version of this repository is referenced in the article.
+MIT License (see `LICENSE`). Citation metadata: `CITATION.cff`. Version 1.0.0 of this repository is archived at Zenodo (https://doi.org/10.5281/zenodo.25030001) and is referenced in the article.
 
 ## Contributors
 

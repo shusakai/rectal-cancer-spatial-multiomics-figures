@@ -9,6 +9,7 @@ authors:
 repository-code: "https://github.com/shusakai/rectal-cancer-spatial-multiomics-figures"
 license: MIT
 version: "1.0.0"
+doi: 10.5281/zenodo.25030001
 date-released: "2026-12-10"
 keywords:
   - spatial transcriptomics
